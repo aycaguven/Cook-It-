@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Find recipes from the ingredients you have — Cook It" />
+    <title>Cook It — Recipes by ingredients</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              kitchen: {
+                cream: '#fffbeb',
+                honey: '#fbbf24',
+                paprika: '#ea580c',
+                herb: '#16a34a'
+              }
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body class="min-h-screen bg-gradient-to-b from-kitchen-cream via-amber-50 to-orange-50 text-stone-800 antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lg"
+    >
+      Skip to main content
+    </a>
+
+    <header class="border-b border-amber-200/80 bg-white/70 shadow-sm backdrop-blur-sm" role="banner">
+      <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-sm font-medium uppercase tracking-widest text-orange-600">From kitchen to table</p>
+          <h1 class="mt-1 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">Cook It</h1>
+          <p class="mt-2 max-w-xl text-stone-600">
+            Type ingredients separated by commas — we'll find recipes that use what you have.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="mx-auto max-w-6xl px-4 py-8" tabindex="-1">
+      <section class="rounded-2xl border border-amber-100 bg-white/80 p-6 shadow-lg shadow-amber-100/50 backdrop-blur-sm" aria-labelledby="search-heading">
+        <h2 id="search-heading" class="text-lg font-semibold text-stone-900">Search by ingredients</h2>
+        <label for="ingredients-input" class="mt-4 block text-sm font-medium text-stone-700">
+          Ingredients
+        </label>
+        <p id="ingredients-hint" class="mt-1 text-sm text-stone-500">
+          Use English names for best results with Spoonacular (e.g. spinach, egg, tomato, cheese).
+        </p>
+        <div class="mt-3 flex flex-col gap-3 sm:flex-row sm:items-stretch">
+          <input
+            id="ingredients-input"
+            type="text"
+            name="ingredients"
+            autocomplete="off"
+            aria-describedby="ingredients-hint empty-warning"
+            class="min-h-[48px] flex-1 rounded-xl border border-amber-200 bg-white px-4 py-3 text-stone-900 shadow-inner outline-none ring-amber-400/40 transition placeholder:text-stone-400 focus:border-orange-400 focus:ring-2"
+            placeholder="e.g. chicken, rice, bell pepper..."
+          />
+          <button
+            type="button"
+            id="search-button"
+            class="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-6 py-3 font-semibold text-white shadow-md transition hover:from-amber-600 hover:to-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:ring-offset-2"
+            aria-label="Search recipes by ingredients"
+          >
+            Find recipes
+          </button>
+        </div>
+        <p id="empty-warning" class="mt-3 hidden text-sm font-medium text-red-600" role="alert"></p>
+      </section>
+
+      <div id="loading-state" class="mt-10 hidden" role="status" aria-live="polite" aria-busy="false">
+        <div class="flex flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-amber-200 bg-amber-50/80 px-6 py-12">
+          <div
+            class="h-12 w-12 animate-spin rounded-full border-4 border-amber-200 border-t-orange-500"
+            aria-hidden="true"
+          ></div>
+          <p class="text-lg font-medium text-stone-800">Preparing recipes...</p>
+        </div>
+      </div>
+
+      <div id="error-banner" class="mt-10 hidden rounded-2xl border border-orange-200 bg-orange-50 px-4 py-3 text-orange-900" role="alert"></div>
+
+      <section id="results-section" class="mt-10 hidden" aria-labelledby="results-heading">
+        <h2 id="results-heading" class="sr-only">Recipe results</h2>
+        <div id="results-meta" class="mb-4 text-sm text-stone-600"></div>
+        <div
+          id="results-grid"
+          class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+        ></div>
+      </section>
+    </main>
+
+    <footer class="mt-auto border-t border-amber-100 bg-white/60 py-8 text-center text-sm text-stone-500" role="contentinfo">
+      <p>Powered by the Spoonacular API.</p>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
